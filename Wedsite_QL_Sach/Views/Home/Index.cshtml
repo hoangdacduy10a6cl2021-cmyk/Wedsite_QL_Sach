@@ -1,0 +1,57 @@
+﻿@using Wedsite_QL_Sach.Models
+@model List<Product>
+@{
+    ViewData["Title"] = "DocShop - Tài liệu số";
+}
+
+<!-- Hero Banner -->
+<section class="hero">
+    <div class="container text-center py-5" style="background: linear-gradient(135deg, #667eea, #764ba2); color:white; border-radius:16px;">
+        <h1 class="display-4 fw-bold">Русский в моём сердце</h1>
+        <p class="lead">Kho tài liệu số – Sách ngoại ngữ</p>
+        <a href="/Product" class="btn btn-light btn-lg mt-2">Khám phá ngay →</a>
+    </div>
+</section>
+
+<!-- Danh mục -->
+<section class="mt-5">
+    <h3 class="fw-bold mb-3">📂 Danh mục</h3>
+    <div class="row g-3">
+        @foreach (var cat in ViewBag.Categories as List<Category>)
+        {
+            <div class="col-6 col-md-2">
+                <a href="/Product?categoryId=@cat.Id" class="text-decoration-none">
+                    <div class="card text-center p-3 h-100 border-0 shadow-sm" style="border-radius:12px;">
+                        <div style="font-size:2rem">@cat.Icon</div>
+                        <small class="mt-1 fw-semibold text-dark">@cat.Name</small>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Sản phẩm nổi bật -->
+<section class="mt-5">
+    <h3 class="fw-bold mb-3">⭐ Nổi bật</h3>
+    <div class="row g-4">
+        @foreach (var p in Model)
+        {
+            <div class="col-6 col-md-3">
+                <div class="card h-100 shadow-sm border-0" style="border-radius:12px; overflow:hidden;">
+                    <img src="@p.CoverImage" class="card-img-top" style="height:180px; object-fit:cover;"
+                         onerror="this.src='/images/default-book.jpg'" />
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-1">@p.Language</span>
+                        <h6 class="card-title">@p.Title</h6>
+                        <small class="text-muted">@p.Author</small>
+                        <div class="mt-2 d-flex justify-content-between align-items-center">
+                            <strong class="text-danger">@p.Price.ToString("N0")đ</strong>
+                            <a href="/Product/Detail/@p.Id" class="btn btn-sm btn-outline-primary">Xem</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
