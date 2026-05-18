@@ -44,6 +44,30 @@ namespace Wedsite_QL_Sach.Data
                     CoverImage = "/images/russian-basic.jpg",
                     IsFeatured = true,
                     Description = "Основы русского языка для начинающих"
+                },
+                new Product
+                {
+                    Id = 3,
+                    Title = "Русский язык для начинающих",
+                    Author = "Anna Ivanova",
+                    Price = 59000,
+                    Language = "Русский",
+                    CategoryId = 2,
+                    CoverImage = "/images/russian-basic.jpg",
+                    IsFeatured = true,
+                    Description = "Основы русского языка для начинающих"
+                },
+                new Product
+                {
+                    Id = 4,
+                    Title = "Русский язык для начинающих",
+                    Author = "Anna Ivanova",
+                    Price = 59000,
+                    Language = "Русский",
+                    CategoryId = 2,
+                    CoverImage = "/images/russian-basic.jpg",
+                    IsFeatured = true,
+                    Description = "Основы русского языка для начинающих"
                 }
             );
         }
